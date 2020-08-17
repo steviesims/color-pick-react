@@ -1,9 +1,9 @@
-import rgbToHsv from "../utils/rgbToHsv";
-import hsvToRgb from "../utils/hsvToRgb";
-import equalColorObjects from "../utils/equalColorObjects";
+import toHsv from "../utils/rgbToHsv";
+import fromHsv from "../utils/hsvToRgb";
+import equal from "../utils/equalColorObjects";
 
 export default {
-  toHsv: rgbToHsv,
-  fromHsv: hsvToRgb,
-  equal: equalColorObjects,
+  toHsv,
+  fromHsv,
+  equal,
 };
