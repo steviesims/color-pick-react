@@ -12,22 +12,20 @@ interface Props<T extends AnyColor> extends Partial<ColorPickerBaseProps<T>> {
   colorModel: ColorModel<T>;
 }
 
-const ColorPickerBase = <T extends AnyColor>({
+export const ColorPicker = <T extends AnyColor>({
   className = "",
   colorModel,
   color = colorModel.defaultColor,
   onChange,
-}: Props<T>) => {
-  const [hsva, updateHsva] = useColorManipulation<T>({ color, colorModel, onChange });
+}: Props<T>): JSX.Element => {
+  const [hsva, updateHsva] = useColorManipulation<T>(colorModel, color, onChange);
 
   const nodeClassName = formatClassName(["react-colorful", styles.container, className]);
 
   return (
     <div className={nodeClassName}>
       <Saturation hsva={hsva} onChange={updateHsva} />
-      <Hue hue={hsva.h} onChange={updateHsva} />
+      <Hue hue={hsva.h} onChange={updateHsva} className={styles.lastControl} />
     </div>
   );
 };
-
-export const ColorPicker = React.memo(ColorPickerBase) as typeof ColorPickerBase;
